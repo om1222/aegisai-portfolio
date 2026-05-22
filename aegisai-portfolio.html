@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AegisAI Analyst — Om Kumar | AI Product &amp; Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09090B; --sf: #111114; --sf2: #18181D;
+  --b: #1F1F28; --b2: #2A2A38;
+  --tx: #EDEDF0; --tx2: #A0A0B8; --tx3: #5A5A74;
+  --pr: #818CF8; --pr2: #6366F1; --pr-g: rgba(129,140,248,.08);
+  --am: #FBBF24; --am-g: rgba(251,191,36,.07);
+  --gn: #34D399; --gn-g: rgba(52,211,153,.07);
+  --rd: #F87171; --rd-g: rgba(248,113,113,.07);
+  --pk: #F472B6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Outfit',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* GRAIN OVERLAY */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(9,9,11,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(31,31,40,.6)}
+.nav-brand{font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:-.5px;color:var(--tx)}
+.nav-hire{background:var(--pr);color:#fff;font-weight:600;font-size:13px;padding:8px 20px;border-radius:6px;text-decoration:none;letter-spacing:.3px;transition:all .2s}
+.nav-hire:hover{background:var(--pr2);transform:translateY(-1px)}
+
+/* ═══════ HERO ═══════ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:100px 40px 60px}
+
+/* Animated grid */
+.hero-grid{position:absolute;inset:0;
+background-image:
+  radial-gradient(circle at 50% 50%, rgba(129,140,248,.04) 1px, transparent 1px),
+  linear-gradient(rgba(129,140,248,.025) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(129,140,248,.025) 1px, transparent 1px);
+background-size:30px 30px, 60px 60px, 60px 60px}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:orbFloat 8s ease-in-out infinite}
+.orb1{width:400px;height:400px;background:rgba(129,140,248,.06);top:15%;left:20%}
+.orb2{width:300px;height:300px;background:rgba(251,191,36,.04);bottom:20%;right:15%;animation-delay:-3s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-30px)}}
+
+.hero-content{position:relative;z-index:2;max-width:800px}
+
+/* One-word pitch (Pink Ch.7) */
+.one-word{font-family:'Instrument Serif',serif;font-size:clamp(80px,14vw,160px);line-height:.88;letter-spacing:-4px;color:var(--tx);margin-bottom:4px;opacity:0;animation:riseIn 1s ease .2s forwards}
+.one-word em{font-style:italic;color:var(--pr)}
+
+/* Question pitch (Pink Ch.7) */
+.q-pitch{font-size:clamp(17px,2.2vw,22px);font-weight:300;color:var(--tx2);max-width:540px;margin:20px auto 0;line-height:1.55;opacity:0;animation:riseIn .8s ease .6s forwards}
+
+/* badge */
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--pr-g);border:1px solid rgba(129,140,248,.2);border-radius:20px;padding:6px 16px;font-size:12px;color:var(--pr);font-family:'JetBrains Mono',monospace;letter-spacing:.8px;margin-bottom:24px;opacity:0;animation:riseIn .7s ease .1s forwards}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--pr);animation:bDot 2s infinite}
+@keyframes bDot{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hero-cta{margin-top:40px;display:flex;gap:14px;justify-content:center;opacity:0;animation:riseIn .8s ease .9s forwards}
+.cta-main{background:var(--pr);color:#fff;font-weight:600;font-size:14px;padding:14px 32px;border-radius:8px;text-decoration:none;transition:all .25s;letter-spacing:.3px}
+.cta-main:hover{background:var(--pr2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(129,140,248,.25)}
+.cta-ghost{color:var(--tx2);font-size:14px;padding:14px 24px;text-decoration:none;transition:color .2s}
+.cta-ghost:hover{color:var(--tx)}
+
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--tx3);font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:1px;opacity:0;animation:riseIn .6s ease 1.3s forwards}
+.scroll-line{width:1px;height:32px;background:linear-gradient(to bottom,var(--b2),transparent);animation:scrollPulse 2s ease infinite}
+@keyframes scrollPulse{0%{opacity:.5;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.3)}100%{opacity:.5;transform:scaleY(1)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* Story beats */
+.story{display:flex;flex-direction:column;gap:0;text-align:left;max-width:620px;margin:0 auto}
+.story-beat{display:grid;grid-template-columns:40px 1fr;gap:0;padding:18px 0;border-bottom:1px solid var(--b)}
+.story-beat:last-child{border-bottom:none}
+.sb-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx3);letter-spacing:.5px;padding-top:2px}
+.story-beat p{font-size:15px;color:var(--tx2);line-height:1.7;font-weight:300}
+.story-beat p strong{color:var(--tx);font-weight:500}
+
+/* ═══════ CONTRAST SECTION (Pink Ch.6 — Contrast Principle) ═══════ */
+.contrast{padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:480px;border-top:1px solid var(--b)}
+
+.con-side{padding:56px 48px 56px 60px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.con-before{background:var(--sf);border-right:1px solid var(--b)}
+.con-after{background:var(--bg)}
+.con-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:8px}
+.con-label::before{content:'';width:16px;height:1px}
+.con-before .con-label{color:var(--rd)}.con-before .con-label::before{background:var(--rd)}
+.con-after .con-label{color:var(--gn)}.con-after .con-label::before{background:var(--gn)}
+
+/* Before: mock messy terminal */
+.terminal{background:#0C0C0F;border:1px solid var(--b);border-radius:10px;padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.8;color:var(--tx3);overflow:hidden}
+.terminal .comment{color:#3A3A4E}
+.terminal .error{color:var(--rd);opacity:.7}
+.terminal .keyword{color:#6B7280}
+.terminal .string{color:#9CA3AF}
+.t-cursor{display:inline-block;width:7px;height:14px;background:var(--rd);opacity:.5;animation:blink 1s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+
+.pain-list{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.pain{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tx2)}
+.pain-icon{width:28px;height:28px;border-radius:6px;background:var(--rd-g);border:1px solid rgba(248,113,113,.2);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+
+/* After: clean dashboard mock */
+.dash-mock{background:var(--sf);border:1px solid var(--b);border-radius:10px;overflow:hidden}
+.dash-top{padding:14px 16px;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:8px}
+.dash-dot{width:7px;height:7px;border-radius:50%}
+.dash-body{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.mini-kpi{background:var(--bg);border:1px solid var(--b);border-radius:8px;padding:12px 14px}
+.mk-label{font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;letter-spacing:.5px;margin-bottom:6px}
+.mk-val{font-size:22px;font-weight:700;letter-spacing:-1px;line-height:1}
+.mk-delta{font-size:10px;margin-top:4px;font-family:'JetBrains Mono',monospace}
+
+.mini-chart{background:var(--bg);border:1px solid var(--b);border-radius:8px;padding:12px 14px;grid-column:1/-1}
+.mc-label{font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;margin-bottom:8px}
+.mc-bars{display:flex;align-items:flex-end;gap:3px;height:40px}
+.mc-bar{flex:1;border-radius:2px 2px 0 0;transition:height .6s ease}
+.mc-bar.bad{background:var(--rd);opacity:.6}
+.mc-bar.good{background:var(--pr);opacity:.7}
+
+.win-list{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.win{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tx2)}
+.win-icon{width:28px;height:28px;border-radius:6px;background:var(--gn-g);border:1px solid rgba(52,211,153,.2);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+
+/* center VS badge */
+.vs-badge{position:absolute;top:50%;right:-22px;transform:translateY(-50%);z-index:10;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:16px;color:var(--pr);font-style:italic}
+
+/* ═══════ PIPELINE ═══════ */
+.pipeline-sec{padding:96px 60px;border-top:1px solid var(--b)}
+.sec-center{text-align:center;max-width:600px;margin:0 auto 64px}
+.sec-serif{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.5px;margin-bottom:12px}
+.sec-serif em{font-style:italic;color:var(--pr)}
+.sec-sub{font-size:15px;color:var(--tx2);font-weight:300;line-height:1.6}
+
+/* Pipeline visual */
+.pipe-track{display:flex;align-items:center;gap:0;max-width:1200px;margin:0 auto;position:relative}
+.pipe-node{flex:1;text-align:center;position:relative;padding:0 4px}
+
+.pn-circle{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;transition:all .35s;cursor:default}
+.pn-circle::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px dashed transparent;transition:border-color .35s}
+.pipe-node:hover .pn-circle::before{border-color:var(--pr);opacity:.5}
+.pn-circle::after{content:attr(data-n);position:absolute;top:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--b2);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--tx3);display:flex;align-items:center;justify-content:center}
+
+.c-pr .pn-circle{background:var(--pr-g);border:1px solid rgba(129,140,248,.3)}
+.c-am .pn-circle{background:var(--am-g);border:1px solid rgba(251,191,36,.3)}
+.c-gn .pn-circle{background:var(--gn-g);border:1px solid rgba(52,211,153,.3)}
+.c-pk .pn-circle{background:rgba(244,114,182,.07);border:1px solid rgba(244,114,182,.3)}
+.c-rd .pn-circle{background:var(--rd-g);border:1px solid rgba(248,113,113,.3)}
+
+.pn-name{font-weight:600;font-size:13px;margin-bottom:3px;letter-spacing:.2px}
+.pn-desc{font-size:11px;color:var(--tx3);line-height:1.45}
+
+.pipe-arrow{flex-shrink:0;width:28px;display:flex;align-items:center;justify-content:center;padding-bottom:40px}
+.pipe-arrow svg{width:20px;height:20px;color:var(--b2)}
+
+/* HITL callout */
+.hitl-bar{max-width:1200px;margin:32px auto 0;background:var(--am-g);border:1px solid rgba(251,191,36,.25);border-radius:10px;padding:16px 24px;display:flex;align-items:center;gap:16px}
+.hitl-icon-big{font-size:24px}
+.hitl-info{flex:1}
+.hitl-title{font-weight:600;font-size:13px;color:var(--am)}
+.hitl-sub{font-size:11px;color:rgba(251,191,36,.55);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.hitl-pills{display:flex;gap:6px}
+.hp{font-size:11px;font-weight:600;padding:6px 14px;border-radius:5px;letter-spacing:.3px}
+.hp-ok{background:rgba(52,211,153,.1);color:var(--gn);border:1px solid rgba(52,211,153,.3)}
+.hp-ed{background:rgba(251,191,36,.08);color:var(--am);border:1px solid rgba(251,191,36,.25)}
+.hp-no{background:rgba(248,113,113,.08);color:var(--rd);border:1px solid rgba(248,113,113,.25)}
+
+/* ═══════ CAPABILITIES ═══════ */
+.caps-sec{padding:96px 60px;border-top:1px solid var(--b);background:var(--sf)}
+.caps-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--b);border-radius:14px;overflow:hidden;max-width:1200px;margin:0 auto}
+.cap-cell{background:var(--bg);padding:32px 22px;text-align:center;transition:background .25s}
+.cap-cell:hover{background:var(--sf2)}
+.cap-emoji{font-size:28px;margin-bottom:14px;display:block}
+.cap-name{font-weight:600;font-size:13px;letter-spacing:.2px;margin-bottom:6px}
+.cap-desc{font-size:11px;color:var(--tx3);line-height:1.5}
+
+/* ═══════ STATS BAR ═══════ */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+.stat{padding:48px 40px;text-align:center;border-right:1px solid var(--b)}
+.stat:last-child{border-right:none}
+.stat-val{font-family:'Instrument Serif',serif;font-size:clamp(36px,5vw,56px);line-height:1;color:var(--pr);letter-spacing:-2px;margin-bottom:6px}
+.stat-label{font-size:11px;color:var(--tx3);font-family:'JetBrains Mono',monospace;letter-spacing:.5px}
+
+/* ═══════ STACK ═══════ */
+.stack-sec{padding:80px 60px;background:var(--bg)}
+.stack-inner{max-width:1000px;margin:0 auto}
+.stack-rows{margin-top:48px;display:flex;flex-direction:column;gap:4px}
+.s-row{display:flex;align-items:stretch;gap:4px}
+.s-label{width:120px;flex-shrink:0;padding:12px 14px;background:var(--sf);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);letter-spacing:.5px;display:flex;align-items:center;justify-content:flex-end;text-align:right}
+.s-chips{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.sc{padding:12px 18px;border-radius:6px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:7px}
+.sc .d{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.rf .sc{background:rgba(129,140,248,.06);color:var(--pr);border:1px solid rgba(129,140,248,.15)}
+.rf .d{background:var(--pr)}
+.rb .sc{background:var(--am-g);color:var(--am);border:1px solid rgba(251,191,36,.15)}
+.rb .d{background:var(--am)}
+.ra .sc{background:rgba(244,114,182,.06);color:var(--pk);border:1px solid rgba(244,114,182,.15)}
+.ra .d{background:var(--pk)}
+.rv .sc{background:var(--gn-g);color:var(--gn);border:1px solid rgba(52,211,153,.15)}
+.rv .d{background:var(--gn)}
+.rm .sc{background:rgba(251,191,36,.05);color:var(--am);border:1px solid rgba(251,191,36,.12)}
+.rm .d{background:var(--am)}
+
+/* ═══════ CTA (Pink Ch.9 — Serve: Make it Personal + Purposeful / Off-ramp) ═══════ */
+.cta-sec{padding:120px 60px 80px;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--b)}
+.cta-orb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:300px;background:radial-gradient(ellipse,rgba(129,140,248,.06) 0%,transparent 70%);pointer-events:none}
+.cta-content{position:relative;z-index:1;max-width:580px;margin:0 auto}
+.cta-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--pr);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px}
+.cta-eyebrow::before,.cta-eyebrow::after{content:'';width:24px;height:1px;background:rgba(129,140,248,.4)}
+.cta-h{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,44px);line-height:1.15;margin-bottom:16px;letter-spacing:-.5px}
+.cta-h em{font-style:italic;color:var(--pr)}
+.cta-p{font-size:15px;color:var(--tx2);font-weight:300;line-height:1.65;margin-bottom:36px}
+.cta-p strong{color:var(--tx);font-weight:400}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px}
+.chip{padding:6px 14px;border-radius:20px;font-size:12px;background:var(--sf);border:1px solid var(--b);display:flex;align-items:center;gap:6px}
+.chip .d{width:5px;height:5px;border-radius:50%}
+.cta-btns{display:flex;gap:12px;justify-content:center}
+
+/* FOOTER */
+footer{padding:24px 60px;border-top:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--tx3)}
+footer a{color:var(--tx3);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--tx)}
+.ft-links{display:flex;gap:20px}
+
+/* SCROLL ANIM */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  nav{padding:16px 28px}
+  .hero{padding:0 28px}
+  .contrast{grid-template-columns:1fr}
+  .con-before{border-right:none;border-bottom:1px solid var(--b)}
+  .vs-badge{top:auto;bottom:-22px;right:50%;transform:translateX(50%)}
+  .pipeline-sec,.caps-sec,.stack-sec,.cta-sec{padding-left:28px;padding-right:28px}
+  .pipe-track{flex-wrap:wrap;justify-content:center;gap:8px}
+  .pipe-arrow{display:none}
+  .pipe-node{flex:0 0 30%;margin-bottom:16px}
+  .caps-grid{grid-template-columns:repeat(3,1fr)}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--b)}
+  .stat:nth-child(4){border-right:none}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:20px 28px}
+}
+@media(max-width:640px){
+  .one-word{letter-spacing:-2px}
+  .caps-grid{grid-template-columns:1fr 1fr}
+  .pipe-node{flex:0 0 45%}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .s-row{flex-direction:column}
+  .s-label{width:100%;text-align:left;justify-content:flex-start}
+  .con-side{padding:40px 28px}
+  .hitl-bar{flex-direction:column;text-align:center}
+  .hitl-pills{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div style="display:flex;align-items:center;gap:14px">
+    <span class="nav-brand">AegisAI</span>
+    <span style="font-size:12px;color:var(--tx3);border-left:1px solid var(--b);padding-left:14px">Turns raw enterprise data into boardroom insights</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:24px">
+    <a href="https://www.linkedin.com/in/omkumar9" target="_blank" style="color:var(--tx3);font-size:13px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--tx)'" onmouseout="this.style.color='var(--tx3)'">LinkedIn</a>
+    <a href="https://drive.google.com/file/d/19-JOT0wRit1YTXvgkzIdJPOtavqo5lW9/view?usp=sharing" target="_blank" style="color:var(--tx3);font-size:13px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--tx)'" onmouseout="this.style.color='var(--tx3)'">Resume</a>
+    <a href="mailto:omkumar.iitdelhi@gmail.com" class="nav-hire">Let's Talk →</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+     HERO — Personal Story (Pink Ch.9: "Make it personal, make it purposeful")
+═══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-content" style="max-width:760px">
+    <div class="cta-eyebrow" style="margin-bottom:28px;opacity:0;animation:riseIn .7s ease .1s forwards">Om Kumar · IIT Delhi</div>
+
+    <h1 class="cta-h" style="font-size:clamp(32px,5.5vw,56px);margin-bottom:28px;opacity:0;animation:riseIn 1s ease .25s forwards">AI products should serve <em>humans,</em><br>not replace them.</h1>
+
+    <!-- STORYLINE — 3 short beats -->
+    <div class="story" style="opacity:0;animation:riseIn .8s ease .55s forwards">
+      <div class="story-beat">
+        <span class="sb-num">01</span>
+        <p>I watched business teams wait <strong>5–12 days</strong> for a single data question — because every insight required a SQL expert, a dashboard rebuild, and three rounds of context-switching.</p>
+      </div>
+      <div class="story-beat">
+        <span class="sb-num">02</span>
+        <p>The problem wasn't the analysts. It was the <strong>workflow itself</strong> — disconnected tools, no semantic understanding of data, and zero human oversight over AI outputs.</p>
+      </div>
+      <div class="story-beat">
+        <span class="sb-num">03</span>
+        <p>So I designed and built <strong>AegisAI Analyst</strong> — a 6-agent AI pipeline that plans, queries, validates, and explains enterprise data, with a human always in the loop.</p>
+      </div>
+    </div>
+
+    <!-- Skill chips -->
+    <div class="chip-row" style="margin-top:36px;opacity:0;animation:riseIn .7s ease .8s forwards">
+      <span class="chip"><span class="d" style="background:var(--pr)"></span> <span style="color:var(--pr)">AI Product Strategy</span></span>
+      <span class="chip"><span class="d" style="background:var(--am)"></span> <span style="color:var(--am)">Multi-Agent Orchestration</span></span>
+      <span class="chip"><span class="d" style="background:var(--gn)"></span> <span style="color:var(--gn)">Data Analytics &amp; SQL</span></span>
+      <span class="chip"><span class="d" style="background:var(--pk)"></span> <span style="color:var(--pk)">LLM Integration &amp; RAG</span></span>
+      <span class="chip"><span class="d" style="background:var(--rd)"></span> <span style="color:var(--rd)">Human-Centered AI Design</span></span>
+      <span class="chip"><span class="d" style="background:var(--am)"></span> <span style="color:var(--am)">Insight Automation</span></span>
+    </div>
+
+    <!-- CTAs -->
+    <div class="cta-btns" style="margin-top:32px;opacity:0;animation:riseIn .7s ease 1s forwards">
+      <a href="#contrast" class="cta-main">See What I Built ↓</a>
+      <a href="mailto:omkumar.iitdelhi@gmail.com" class="cta-ghost">Get In Touch →</a>
+      <a href="https://drive.google.com/file/d/19-JOT0wRit1YTXvgkzIdJPOtavqo5lW9/view?usp=sharing" target="_blank" class="cta-ghost">Resume →</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CONTRAST — Before vs After
+     (Pink Ch.6: "contrast principle" — "We understand something
+      better when we see it in comparison with something else")
+═══════════════════════════════════ -->
+<section class="contrast" id="contrast">
+
+  <!-- BEFORE -->
+  <div class="con-side con-before reveal">
+    <div class="con-label">The status quo</div>
+
+    <div class="terminal">
+      <span class="comment">-- analyst_backlog.sql</span><br>
+      <span class="keyword">SELECT</span> <span class="string">region</span>, <span class="keyword">SUM</span>(<span class="string">txn_amt</span>)<br>
+      <span class="keyword">FROM</span> <span class="string">orders_q1_final_v3_FIXED</span><br>
+      <span class="keyword">WHERE</span> <span class="string">ord_dt</span> <span class="keyword">BETWEEN</span> <span class="string">'2024-02'</span> ...<br>
+      <span class="error">ERROR: column "txn_amt" does not exist</span><br>
+      <span class="error">Hint: Perhaps you meant "transaction_amount"</span><span class="t-cursor"></span>
+    </div>
+
+    <div class="pain-list">
+      <div class="pain"><div class="pain-icon">⏳</div>5–12 day backlog — decisions stall on analyst capacity</div>
+      <div class="pain"><div class="pain-icon">🧱</div>Dashboards stale by the next leadership meeting</div>
+      <div class="pain"><div class="pain-icon">💸</div>Non-technical stakeholders locked out of their own data</div>
+    </div>
+
+    <div class="vs-badge"><em>vs</em></div>
+  </div>
+
+  <!-- AFTER -->
+  <div class="con-side con-after reveal">
+    <div class="con-label">What I built</div>
+
+    <div class="dash-mock">
+      <div class="dash-top">
+        <div class="dash-dot" style="background:var(--gn)"></div>
+        <span style="font-size:11px;color:var(--tx3);font-family:'JetBrains Mono',monospace">aegis — "Why did revenue drop in March?"</span>
+      </div>
+      <div class="dash-body">
+        <div class="mini-kpi">
+          <div class="mk-label">Revenue · March</div>
+          <div class="mk-val" style="color:var(--rd)">−18%</div>
+          <div class="mk-delta" style="color:var(--rd)">↓ vs February</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="mk-label">Root Cause</div>
+          <div class="mk-val" style="color:var(--am)">South</div>
+          <div class="mk-delta" style="color:var(--am)">↓ −31% region MoM</div>
+        </div>
+        <div class="mini-chart">
+          <div class="mc-label">Monthly Revenue by Region</div>
+          <div class="mc-bars">
+            <div class="mc-bar good" style="height:80%"></div>
+            <div class="mc-bar good" style="height:72%"></div>
+            <div class="mc-bar good" style="height:90%"></div>
+            <div class="mc-bar good" style="height:85%"></div>
+            <div class="mc-bar bad" style="height:50%"></div>
+            <div class="mc-bar good" style="height:70%"></div>
+            <div class="mc-bar good" style="height:78%"></div>
+            <div class="mc-bar good" style="height:88%"></div>
+            <div class="mc-bar good" style="height:92%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="win-list">
+      <div class="win"><div class="win-icon">⚡</div>Question to actionable insight in under 30 seconds</div>
+      <div class="win"><div class="win-icon">🧠</div>AI does the problem-finding, not just problem-solving</div>
+      <div class="win"><div class="win-icon">👤</div>Trustworthy AI — human approves every decision</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     STATS BAR
+═══════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stat reveal"><div class="stat-val">6</div><div class="stat-label">AI Agents</div></div>
+  <div class="stat reveal"><div class="stat-val">0</div><div class="stat-label">SQL Required</div></div>
+  <div class="stat reveal"><div class="stat-val">&lt;30s</div><div class="stat-label">To Dashboard</div></div>
+  <div class="stat reveal"><div class="stat-val">100%</div><div class="stat-label">Human Oversight</div></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     PIPELINE
+═══════════════════════════════════ -->
+<section class="pipeline-sec" id="pipeline">
+  <div class="sec-center reveal">
+    <h2 class="sec-serif">Six agents. One <em>product</em> vision.</h2>
+    <p class="sec-sub">I architected every agent to solve a specific failure mode in enterprise analytics — from decomposition to explanation.</p>
+  </div>
+
+  <div class="pipe-track reveal">
+    <div class="pipe-node c-pr">
+      <div class="pn-circle" data-n="1">🗺️</div>
+      <div class="pn-name">Planner</div>
+      <div class="pn-desc">Breaks query into analytical sub-tasks</div>
+    </div>
+    <div class="pipe-arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M12 6l4 4-4 4"/></svg></div>
+
+    <div class="pipe-node c-am">
+      <div class="pn-circle" data-n="2">🔍</div>
+      <div class="pn-name">Schema</div>
+      <div class="pn-desc">Retrieves tables, metrics, context</div>
+    </div>
+    <div class="pipe-arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M12 6l4 4-4 4"/></svg></div>
+
+    <div class="pipe-node c-pk">
+      <div class="pn-circle" data-n="3">⚡</div>
+      <div class="pn-name">SQL Agent</div>
+      <div class="pn-desc">Generates semantic SQL from context</div>
+    </div>
+    <div class="pipe-arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M12 6l4 4-4 4"/></svg></div>
+
+    <div class="pipe-node c-gn">
+      <div class="pn-circle" data-n="4">✅</div>
+      <div class="pn-name">Validator</div>
+      <div class="pn-desc">Syntax, schema, safe execution</div>
+    </div>
+    <div class="pipe-arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M12 6l4 4-4 4"/></svg></div>
+
+    <div class="pipe-node c-rd">
+      <div class="pn-circle" data-n="5">💡</div>
+      <div class="pn-name">Insight</div>
+      <div class="pn-desc">Natural-language explanations &amp; trends</div>
+    </div>
+    <div class="pipe-arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M12 6l4 4-4 4"/></svg></div>
+
+    <div class="pipe-node c-pr">
+      <div class="pn-circle" data-n="6">📊</div>
+      <div class="pn-name">Dashboard</div>
+      <div class="pn-desc">Dynamic charts, KPIs, drilldowns</div>
+    </div>
+  </div>
+
+  <div class="hitl-bar reveal">
+    <div class="hitl-icon-big">👤</div>
+    <div class="hitl-info">
+      <div class="hitl-title">Human-in-the-Loop — nothing runs without approval</div>
+      <div class="hitl-sub">Every generated SQL query is reviewable, editable, and rejectable before execution</div>
+    </div>
+    <div class="hitl-pills">
+      <span class="hp hp-ok">✓ Approve</span>
+      <span class="hp hp-ed">✎ Edit</span>
+      <span class="hp hp-no">✕ Reject</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CAPABILITIES — Icon-first grid
+═══════════════════════════════════ -->
+<section class="caps-sec">
+  <div class="sec-center reveal">
+    <h2 class="sec-serif">What I <em>built.</em></h2>
+  </div>
+  <div class="caps-grid reveal">
+    <div class="cap-cell">
+      <span class="cap-emoji">🧠</span>
+      <div class="cap-name">Semantic Schema</div>
+      <div class="cap-desc">Translates raw DB columns into business language — the AI thinks like a domain analyst</div>
+    </div>
+    <div class="cap-cell">
+      <span class="cap-emoji">🔁</span>
+      <div class="cap-name">Human-in-Loop</div>
+      <div class="cap-desc">Enterprise trust by design — every AI output is reviewable and editable before action</div>
+    </div>
+    <div class="cap-cell">
+      <span class="cap-emoji">💬</span>
+      <div class="cap-name">Conversational UX</div>
+      <div class="cap-desc">Non-technical users ask in English, get validated dashboards — zero analyst dependency</div>
+    </div>
+    <div class="cap-cell">
+      <span class="cap-emoji">🧹</span>
+      <div class="cap-name">Data Quality</div>
+      <div class="cap-desc">AI-powered cleaning with user approval loop — no silent data corruption</div>
+    </div>
+    <div class="cap-cell">
+      <span class="cap-emoji">📈</span>
+      <div class="cap-name">Proactive Insights</div>
+      <div class="cap-desc">Surfaces anomalies and root causes before the user asks — problem-finding, not just solving</div>
+    </div>
+    <div class="cap-cell">
+      <span class="cap-emoji">🗄️</span>
+      <div class="cap-name">Business Memory</div>
+      <div class="cap-desc">Learns org vocabulary and patterns via vector DB — personalized, improves with use</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     TECH STACK
+═══════════════════════════════════ -->
+<section class="stack-sec" id="stack">
+  <div class="stack-inner">
+    <div class="sec-center reveal">
+      <h2 class="sec-serif">Every choice, <em>deliberate.</em></h2>
+    </div>
+    <div class="stack-rows reveal">
+      <div class="s-row rf"><div class="s-label">Frontend</div><div class="s-chips"><div class="sc"><span class="d"></span>Next.js</div><div class="sc"><span class="d"></span>Tailwind</div><div class="sc"><span class="d"></span>ECharts</div><div class="sc"><span class="d"></span>shadcn/ui</div></div></div>
+      <div class="s-row rb"><div class="s-label">Backend</div><div class="s-chips"><div class="sc"><span class="d"></span>FastAPI</div><div class="sc"><span class="d"></span>Python</div><div class="sc"><span class="d"></span>Pandas</div><div class="sc"><span class="d"></span>DuckDB</div><div class="sc"><span class="d"></span>Parquet</div></div></div>
+      <div class="s-row ra"><div class="s-label">AI Agents</div><div class="s-chips"><div class="sc"><span class="d"></span>LangGraph</div><div class="sc"><span class="d"></span>MCP Protocol</div><div class="sc"><span class="d"></span>Claude API</div><div class="sc"><span class="d"></span>OpenAI API</div><div class="sc"><span class="d"></span>Ollama</div></div></div>
+      <div class="s-row rv"><div class="s-label">Validation</div><div class="s-chips"><div class="sc"><span class="d"></span>SQLGlot</div><div class="sc"><span class="d"></span>Schema Validator</div><div class="sc"><span class="d"></span>Safe Execution</div></div></div>
+      <div class="s-row rm"><div class="s-label">Memory</div><div class="s-chips"><div class="sc"><span class="d"></span>Qdrant</div><div class="sc"><span class="d"></span>Semantic Retrieval</div><div class="sc"><span class="d"></span>Business Vocab</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CTA — Off-ramp + Serve (Make it Personal, Purposeful)
+     (Pink Ch.6: "Clarity on how to think without clarity
+      on how to act can leave people unmoved")
+═══════════════════════════════════ -->
+<section class="cta-sec" id="cta">
+  <div class="cta-orb"></div>
+  <div class="cta-content reveal">
+    <div class="cta-eyebrow">Om Kumar · IIT Delhi</div>
+    <h2 class="cta-h">Interested? <em>Let's talk.</em></h2>
+    <p class="cta-p">I'm looking for teams building <strong>AI products that keep humans in control</strong> — analytics, enterprise AI, agentic systems, or anything where product thinking meets LLM engineering.</p>
+
+    <div class="cta-btns">
+      <a href="mailto:omkumar.iitdelhi@gmail.com" class="cta-main">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/omkumar9" target="_blank" class="cta-ghost">LinkedIn →</a>
+      <a href="https://drive.google.com/file/d/19-JOT0wRit1YTXvgkzIdJPOtavqo5lW9/view?usp=sharing" target="_blank" class="cta-ghost">Resume →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>AegisAI Analyst — Designed &amp; Built by Om Kumar</span>
+  <div class="ft-links">
+    <a href="mailto:omkumar.iitdelhi@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/omkumar9" target="_blank">LinkedIn</a>
+    <a href="https://drive.google.com/file/d/19-JOT0wRit1YTXvgkzIdJPOtavqo5lW9/view?usp=sharing" target="_blank">Resume</a>
+  </div>
+</footer>
+
+<script>
+/* Scroll reveal */
+const obs = new IntersectionObserver(
+  (entries) => entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }),
+  { threshold: 0.12 }
+);
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* Stagger capability cells */
+document.querySelectorAll('.cap-cell').forEach((c, i) => {
+  c.style.opacity = '0';
+  c.style.transform = 'translateY(16px)';
+  c.style.transition = `opacity .5s ease ${i * .06}s, transform .5s ease ${i * .06}s`;
+  const o2 = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; o2.unobserve(e.target) }}) }, { threshold: .1 });
+  o2.observe(c);
+});
+
+/* Animate bars in the "After" chart */
+document.querySelectorAll('.mc-bar').forEach((b, i) => {
+  const h = b.style.height;
+  b.style.height = '0%';
+  const o3 = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){ setTimeout(() => b.style.height = h, i * 80); o3.unobserve(e.target) }}) }, { threshold: .2 });
+  o3.observe(b);
+});
+</script>
+</body>
+</html>
